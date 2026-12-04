@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wanaka 玩家猫聊天表情库 · 33 枚全量验收与实测站</title>
+<link rel="icon" type="image/png" href="01_inline_emoji_128px/wanaka_gaming.png" />
+<style>
+  :root {
+    --bg: #EEF1F6;
+    --surface: #FFFFFF;
+    --surface-subtle: #E5E9F0;
+    --border: #D8DEE8;
+    --border-strong: #BEC7D6;
+    --ink: #14161A;
+    --ink-2: #49505E;
+    --ink-3: #5A6272;
+    --amber: #F5B81B;
+    --amber-deep: #A66E00;
+    --amber-soft: #FEF4D3;
+    --coral: #D94E3B;
+    --coral-soft: #FCECE9;
+    --green: #127A48;
+    --green-soft: #E3F6EC;
+    --chat-dark: #18191C;
+    --chat-dark-bubble: #26282E;
+    --chat-dark-me: #332A14;
+    --chat-light-bubble: #F2F3F5;
+    --chat-light-me: #FFF3CF;
+    --radius-card: 14px;
+    --radius-sm: 9px;
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--amber);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--amber-deep);
+    outline-offset: 2px;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #D4CEC1; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #B8B09F; }
+
+  .num { font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--font-mono); }
+
+  /* Top sticky studio bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(238, 241, 246, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--chat-dark);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-avatar img { width: 32px; height: 32px; object-fit: contain; }
+  .brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .brand-meta {
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+
+  .topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .seg-group {
+    display: inline-flex;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .seg-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 140ms ease, color 140ms ease;
+    white-space: nowrap;
+  }
+  .seg-btn:hover { color: var(--ink); }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(23, 21, 19, 0.08);
+  }
+  .dot-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    display: inline-block;
+  }
+  .dot-dark { background: #18191C; }
+  .dot-light { background: #FFFFFF; }
+  .dot-check {
+    background-image: linear-gradient(45deg, #ccc 25%, transparent 25%),
+      linear-gradient(-45deg, #ccc 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #ccc 75%),
+      linear-gradient(-45deg, transparent 75%, #ccc 75%);
+    background-size: 6px 6px;
+    background-position: 0 0, 0 3px, 3px -3px, -3px 0;
+    background-color: #fff;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-subtle); border-color: #B4AC9B; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: #2D2A26; border-color: #2D2A26; }
+  .btn-amber {
+    background: var(--amber);
+    border-color: #DCA10C;
+    color: var(--ink);
+  }
+  .btn-amber:hover { background: #E9AE14; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+  /* Main workspace layout: Gallery left + Sticky Live Chat Sandbox right */
+  .shell {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 20px 24px 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Filter & Spec Strip */
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1 1 220px;
+    max-width: 310px;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 36px 0 36px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .search-input::placeholder { color: var(--ink-3); }
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--surface-subtle);
+    color: var(--ink-2);
+    cursor: pointer;
+    display: none;
+    place-items: center;
+  }
+  .search-clear.visible { display: grid; }
+
+  .filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 140ms ease;
+  }
+  .pill:hover { border-color: var(--border-strong); color: var(--ink); }
+  .pill.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .spec-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .spec-items {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .spec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--green);
+    font-weight: 600;
+  }
+  .spec-sep { color: var(--border-strong); }
+
+  /* Checkerboard stage utility */
+  .ground-dark { background-color: #18191C; }
+  .ground-light { background-color: #FFFFFF; }
+  .ground-check {
+    background-color: #EAECEF;
+    background-image:
+      linear-gradient(45deg, #D5D9E0 25%, transparent 25%),
+      linear-gradient(-45deg, #D5D9E0 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #D5D9E0 75%),
+      linear-gradient(-45deg, transparent 75%, #D5D9E0 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+
+  /* Sticker Gallery Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+    position: relative;
+  }
+  .card:hover {
+    border-color: var(--amber-deep);
+    transform: translateY(-2px);
+  }
+  .card-stage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .card-stage img.main-art {
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+  }
+  .card-num {
+    position: absolute;
+    top: 9px;
+    left: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(20, 22, 26, 0.78);
+    color: #F4F6FA;
+    letter-spacing: 0.01em;
+  }
+  .ground-light .card-num {
+    background: rgba(238, 241, 246, 0.94);
+    color: var(--ink-2);
+  }
+  .card-inline-chip {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px 3px 4px;
+    border-radius: 999px;
+    background: rgba(24, 25, 28, 0.82);
+    color: #E2E6EE;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .ground-light .card-inline-chip {
+    background: rgba(238, 241, 246, 0.95);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+  }
+  .card-inline-chip img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .card-tag {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--amber);
+    color: var(--ink);
+  }
+  .card-tag.static {
+    background: var(--surface-subtle);
+    color: var(--ink-2);
+  }
+
+  .card-body {
+    padding: 11px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-kb {
+    font-size: 12px;
+    color: var(--ink-3);
+    flex-shrink: 0;
+  }
+  .card-id {
+    font-size: 12px;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+  }
+  .card-btn {
+    flex: 1;
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+  .card-btn:hover {
+    background: var(--amber-soft);
+    border-color: #E3B63D;
+  }
+  .card-btn-icon {
+    flex: 0 0 auto;
+    width: 28px;
+    padding: 5px 0;
+  }
+
+  /* 24pt Inline Comparison Table Mode */
+  .inline-board {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .inline-board.active { display: flex; }
+  .grid.hidden { display: none; }
+  .inline-panel {
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    padding: 18px;
+  }
+  .inline-panel.dark-panel {
+    background: var(--chat-dark);
+    color: #F0F2F6;
+    border-color: #2A2C32;
+  }
+  .inline-panel.light-panel {
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+  .inline-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .inline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+  }
+  .inline-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 120ms ease;
+  }
+  .dark-panel .inline-cell { background: #22242A; }
+  .dark-panel .inline-cell:hover { background: #2D3038; }
+  .light-panel .inline-cell { background: #F5F6F8; }
+  .light-panel .inline-cell:hover { background: #ECEEF2; }
+  .inline-cell img.pt24 {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .inline-cell-text {
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .inline-cell-sub {
+    font-size: 12px;
+    opacity: 0.78;
+  }
+
+  /* Sticky Live Chat Sandbox */
+  .chat-col {
+    position: sticky;
+    top: 78px;
+  }
+  .chat-box {
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 104px);
+    min-height: 540px;
+    max-height: 780px;
+    background: var(--surface);
+  }
+  .chat-box.theme-dark {
+    background: var(--chat-dark);
+    border-color: #2B2D33;
+    color: #EFF1F5;
+  }
+  .chat-head {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .theme-dark .chat-head { border-bottom-color: #2A2C32; }
+  .chat-head-title {
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #28B463;
+    display: inline-block;
+  }
+  .chat-head-sub {
+    font-size: 12px;
+    opacity: 0.78;
+    margin-top: 2px;
+  }
+
+  .chat-stream {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .msg {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    max-width: 92%;
+  }
+  .msg.me {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+  }
+  .msg-ava {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: #2C2F36;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .msg-ava img { width: 26px; height: 26px; object-fit: contain; }
+  .msg-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+  .msg.me .msg-content { align-items: flex-end; }
+  .msg-name {
+    font-size: 12px;
+    opacity: 0.76;
+    padding: 0 2px;
+  }
+  .bubble {
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    background: var(--chat-light-bubble);
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .msg.me .bubble { background: var(--chat-light-me); }
+  .theme-dark .bubble {
+    background: var(--chat-dark-bubble);
+    color: #F0F2F6;
+  }
+  .theme-dark .msg.me .bubble {
+    background: var(--chat-dark-me);
+    color: #FFF4D6;
+    border: 1px solid #4F3E17;
+  }
+  .bubble img.inline-24 {
+    width: 24px;
+    height: 24px;
+    vertical-align: -6px;
+    margin: 0 2px;
+    object-fit: contain;
+  }
+  .sticker-msg {
+    position: relative;
+    cursor: pointer;
+    border-radius: 12px;
+    padding: 4px;
+    transition: background 120ms ease;
+  }
+  .sticker-msg:hover { background: rgba(245, 184, 27, 0.12); }
+  .sticker-msg img {
+    width: 148px;
+    height: 148px;
+    object-fit: contain;
+    display: block;
+  }
+  .sticker-replay-hint {
+    font-size: 12px;
+    opacity: 0.76;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  .chat-composer {
+    border-top: 1px solid var(--border);
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .theme-dark .chat-composer { border-top-color: #2A2C32; }
+  .quick-tray {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tray-btn {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .theme-dark .tray-btn {
+    background: #23252B;
+    border-color: #32353E;
+  }
+  .tray-btn:hover { border-color: var(--amber); }
+  .tray-btn img { width: 24px; height: 24px; object-fit: contain; }
+
+  .compose-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .compose-input {
+    flex: 1;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 0 13px;
+  }
+  .theme-dark .compose-input {
+    background: #23252B;
+    border-color: #353842;
+    color: #F2F4F8;
+  }
+  .compose-input::placeholder { color: var(--ink-3); }
+  .theme-dark .compose-input::placeholder { color: #A6ACB8; }
+
+  /* Inspector Slide-Over Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 19, 18, 0.48);
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(500px, 100vw);
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    z-index: 61;
+    transform: translateX(100%);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .drawer-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .drawer-close:hover { background: var(--surface-subtle); }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .preview-box {
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .preview-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .preview-stage {
+    height: 256px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    padding: 16px;
+  }
+  .preview-stage img, .preview-stage video {
+    max-width: 212px;
+    max-height: 212px;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+  }
+  .preview-stage-bar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    display: flex;
+    gap: 6px;
+  }
+
+  .inline-dual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .inline-dual-card {
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid var(--border);
+  }
+  .inline-dual-card.dark {
+    background: var(--chat-dark);
+    color: #EFF1F5;
+    border-color: #2D3038;
+  }
+  .inline-dual-card.light {
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .spec-cell {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .spec-label { font-size: 12px; color: var(--ink-3); }
+  .spec-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+  .kw-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .kw-tag {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-subtle);
+    color: var(--ink-2);
+  }
+
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .dl-link {
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+  .dl-link:hover { background: var(--amber-soft); border-color: #E3B63D; }
+
+  .empty-state {
+    padding: 56px 24px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    color: var(--ink-2);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 80;
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .shell {
+      grid-template-columns: 1fr;
+    }
+    .chat-col {
+      position: static;
+    }
+    .chat-box {
+      height: 540px;
+    }
+  }
+  @media (max-width: 640px) {
+    .topbar-inner, .shell { padding-left: 14px; padding-right: 14px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .inline-dual, .specs-grid, .dl-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-avatar">
+        <img src="01_inline_emoji_128px/wanaka_gaming.png" alt="Wanaka 玩家猫" />
+      </div>
+      <div>
+        <h1>Wanaka 玩家猫聊天表情库</h1>
+        <div class="brand-meta num">33 枚行内 Emoji · 29 套 480px 透明动态 WebP · <a href="https://github.com/Wanaka-studio/wanaka-platform/issues/14061" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;text-underline-offset:3px;">Issue #14061</a> 全量合规</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="seg-group" role="group" aria-label="画布背景切换">
+        <button class="seg-btn active" data-ground="dark" title="深色聊天气泡 #18191C">
+          <span class="dot-swatch dot-dark"></span>深色底
+        </button>
+        <button class="seg-btn" data-ground="light" title="浅色聊天气泡 #FFFFFF">
+          <span class="dot-swatch dot-light"></span>浅色底
+        </button>
+        <button class="seg-btn" data-ground="check" title="透明通道棋盘格">
+          <span class="dot-swatch dot-check"></span>透明格
+        </button>
+      </div>
+
+      <button class="btn" id="playAllBtn" aria-pressed="false">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>全部动起来</span>
+      </button>
+
+      <a class="btn btn-primary" href="wanaka_chat_emoji_release_issue14061.zip" download="wanaka_chat_emoji_release_issue14061.zip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>下载接入包 (.zip)</span>
+      </a>
+      <a class="btn" href="manifest.json" download="wanaka_manifest.json">
+        <span>manifest.json</span>
+      </a>
+      <a class="btn" href="manifest.csv" download="wanaka_manifest.csv">
+        <span>CSV</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+  <section aria-label="表情资产浏览区">
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="搜索中文名、英文 ID 或关键词（如：红温、搓手柄、gg、开箱）" autocomplete="off" />
+          <button id="searchClear" class="search-clear" aria-label="清空搜索">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="分类筛选">
+          <button class="pill active" data-cat="all">全部 <span class="num">33</span></button>
+          <button class="pill" data-cat="gaming">开黑游戏 <span class="num">21</span></button>
+          <button class="pill" data-cat="core">日常核心 <span class="num">8</span></button>
+          <button class="pill" data-cat="inline_only">仅行内静态 <span class="num">4</span></button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="视图模式">
+          <button class="seg-btn active" data-view="cards">大表情卡片</button>
+          <button class="seg-btn" data-view="inline24">24pt 行内对照</button>
+        </div>
+      </div>
+
+      <div class="spec-strip">
+        <div class="spec-items num">
+          <span class="spec-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            33/33 合规通过
+          </span>
+          <span class="spec-sep">|</span>
+          <span>128px PNG ≤40KB</span>
+          <span class="spec-sep">|</span>
+          <span>480px WebP 24fps ≤500KB</span>
+          <span class="spec-sep">|</span>
+          <span>240px 封面 ≤80KB</span>
+        </div>
+        <span id="resultCount" class="num">显示 33 / 33</span>
+      </div>
+    </div>
+
+    <div id="stickerGrid" class="grid"></div>
+
+    <div id="inlineBoard" class="inline-board">
+      <div class="inline-panel dark-panel">
+        <div class="inline-panel-head">
+          <span>深色聊天气泡实测（#18191C · 真实 24pt 行内尺寸）</span>
+          <span class="num">点击任意表情可直接插入右侧聊天室</span>
+        </div>
+        <div id="inlineGridDark" class="inline-grid"></div>
+      </div>
+      <div class="inline-panel light-panel">
+        <div class="inline-panel-head">
+          <span>浅色聊天气泡实测（#FFFFFF · 真实 24pt 行内尺寸）</span>
+          <span class="num">透明 PNG + 柔光描边双底自适应</span>
+        </div>
+        <div id="inlineGridLight" class="inline-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Live Chat Sandbox -->
+  <aside class="chat-col" aria-label="实时聊天室实测">
+    <div id="chatBox" class="chat-box theme-dark">
+      <div class="chat-head">
+        <div>
+          <div class="chat-head-title"><span class="live-dot"></span>聊天室实测沙盒</div>
+          <div class="chat-head-sub">左侧点「发送」测试真实 480px 动态 WebP 与 24pt 行内效果</div>
+        </div>
+        <button id="clearChatBtn" class="btn btn-sm" title="重置示例对话">重置</button>
+      </div>
+
+      <div id="chatStream" class="chat-stream"></div>
+
+      <div class="chat-composer">
+        <div id="quickTray" class="quick-tray" aria-label="快捷插入 24pt 行内表情"></div>
+        <form id="chatForm" class="compose-row">
+          <input id="chatInput" class="compose-input" type="text" placeholder="输入聊天内容，点上方小猫插入 24pt 表情..." />
+          <button type="submit" class="btn btn-amber">发送</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- Asset Inspector Drawer -->
+<div id="drawerBackdrop" class="drawer-backdrop"></div>
+<aside id="drawer" class="drawer" aria-hidden="true" aria-label="表情详情与下载">
+  <div class="drawer-head">
+    <div>
+      <h2 id="drawerTitle">表情详情</h2>
+      <div id="drawerSub" class="mono" style="font-size:12px;color:var(--ink-2);margin-top:2px;"></div>
+    </div>
+    <button id="drawerClose" class="drawer-close" aria-label="关闭详情">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="drawerBody" class="drawer-body"></div>
+</aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const MANIFEST = {"pack_id": "wanaka_player_final_33", "pack_name_zh": "Wanaka 玩家猫聊天表情包（全量交付版 · 33 行内 + 29 动图 + 29 封面）", "pack_name_en": "Wanaka Player Cat Complete Delivery Pack (33 Inline + 29 Animated)", "issue": "https://github.com/Wanaka-studio/wanaka-platform/issues/14061", "totals": {"inline_emoji_png": 33, "animated_webp": 29, "posters_png": 29, "transparent_gif": 29, "png_sequence_folders": 29, "original_mp4_720p": 29}, "specs": {"inline_emoji": "128x128 transparent PNG, sRGB, <= 40 KB, ~8% margin", "animated_stickers": "480x480 transparent animated WebP, 24 fps, 1-2s, <= 500 KB, single-play", "posters": "240x240 transparent PNG, <= 80 KB"}, "items": [{"order": 1, "id": "wanaka_laugh", "name_zh": "大笑", "name_en": "Laugh", "keywords": ["笑", "哈哈", "大笑", "开心", "laugh", "lol", "haha"], "inline_emoji": "01_inline_emoji_128px/wanaka_laugh.png", "inline_kb": 18.1, "inline_status": "READY", "poster": "03_posters_240px/wanaka_laugh_poster.png", "poster_kb": 45.8, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_laugh.webp", "webp_kb": 497.2, "animated_status": "READY", "webp_fps": 24, "webp_frames": 42, "webp_duration_s": 1.75, "final_qa_round": "V2-R1", "gif_path": "04_transparent_gif/wanaka_laugh.gif", "png_sequence_dir": "05_png_sequences/wanaka_laugh", "original_mp4": "06_original_mp4_720p/wanaka_laugh.mp4", "category": "core", "category_label": "日常核心"}, {"order": 2, "id": "wanaka_clap", "name_zh": "鼓掌", "name_en": "Clap", "keywords": ["鼓掌", "拍手", "厉害", "牛", "clap", "bravo"], "inline_emoji": "01_inline_emoji_128px/wanaka_clap.png", "inline_kb": 19.7, "inline_status": "READY", "poster": "03_posters_240px/wanaka_clap_poster.png", "poster_kb": 36.8, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_clap.webp", "webp_kb": 491.3, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": "V2-R3", "gif_path": "04_transparent_gif/wanaka_clap.gif", "png_sequence_dir": "05_png_sequences/wanaka_clap", "original_mp4": "06_original_mp4_720p/wanaka_clap.mp4", "category": "core", "category_label": "日常核心"}, {"order": 3, "id": "wanaka_shock", "name_zh": "震惊", "name_en": "Shock", "keywords": ["震惊", "惊讶", "卧槽", "啊这", "shock", "omg"], "inline_emoji": "01_inline_emoji_128px/wanaka_shock.png", "inline_kb": 17.2, "inline_status": "READY", "poster": "03_posters_240px/wanaka_shock_poster.png", "poster_kb": 32.7, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_shock.webp", "webp_kb": 485.4, "animated_status": "READY", "webp_fps": 24, "webp_frames": 42, "webp_duration_s": 1.75, "final_qa_round": 1, "gif_path": "04_transparent_gif/wanaka_shock.gif", "png_sequence_dir": "05_png_sequences/wanaka_shock", "original_mp4": "06_original_mp4_720p/wanaka_shock.mp4", "category": "core", "category_label": "日常核心"}, {"order": 4, "id": "wanaka_heartbreak", "name_zh": "心碎", "name_en": "Heartbreak", "keywords": ["心碎", "破防", "伤心", "寄了", "heartbreak", "sad"], "inline_emoji": "01_inline_emoji_128px/wanaka_heartbreak.png", "inline_kb": 15.1, "inline_status": "READY", "poster": "03_posters_240px/wanaka_heartbreak_poster.png", "poster_kb": 43.9, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_heartbreak.webp", "webp_kb": 482.4, "animated_status": "READY", "webp_fps": 24, "webp_frames": 42, "webp_duration_s": 1.75, "final_qa_round": 2, "gif_path": "04_transparent_gif/wanaka_heartbreak.gif", "png_sequence_dir": "05_png_sequences/wanaka_heartbreak", "original_mp4": "06_original_mp4_720p/wanaka_heartbreak.mp4", "category": "core", "category_label": "日常核心"}, {"order": 5, "id": "wanaka_speechless", "name_zh": "无语", "name_en": "Speechless", "keywords": ["无语", "呵呵", "沉默", "盯", "speechless", "bruh"], "inline_emoji": "01_inline_emoji_128px/wanaka_speechless.png", "inline_kb": 17.6, "inline_status": "READY", "poster": "03_posters_240px/wanaka_speechless_poster.png", "poster_kb": 33.1, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_speechless.webp", "webp_kb": 497.5, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": 2, "gif_path": "04_transparent_gif/wanaka_speechless.gif", "png_sequence_dir": "05_png_sequences/wanaka_speechless", "original_mp4": "06_original_mp4_720p/wanaka_speechless.mp4", "category": "core", "category_label": "日常核心"}, {"order": 6, "id": "wanaka_celebrate", "name_zh": "庆祝", "name_en": "Celebrate", "keywords": ["庆祝", "赢了", "干杯", "欢呼", "celebrate", "yay"], "inline_emoji": "01_inline_emoji_128px/wanaka_celebrate.png", "inline_kb": 20.2, "inline_status": "READY", "poster": "03_posters_240px/wanaka_celebrate_poster.png", "poster_kb": 42.5, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_celebrate.webp", "webp_kb": 490.0, "animated_status": "READY", "webp_fps": 24, "webp_frames": 38, "webp_duration_s": 1.58, "final_qa_round": "V2-R2", "gif_path": "04_transparent_gif/wanaka_celebrate.gif", "png_sequence_dir": "05_png_sequences/wanaka_celebrate", "original_mp4": "06_original_mp4_720p/wanaka_celebrate.mp4", "category": "core", "category_label": "日常核心"}, {"order": 7, "id": "wanaka_gg", "name_zh": "GG", "name_en": "GG", "keywords": ["GG", "好局", "漂亮", "稳", "致敬", "gg", "wp"], "inline_emoji": "01_inline_emoji_128px/wanaka_gg.png", "inline_kb": 18.6, "inline_status": "READY", "poster": "03_posters_240px/wanaka_gg_poster.png", "poster_kb": 43.4, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_gg.webp", "webp_kb": 486.3, "animated_status": "READY", "webp_fps": 24, "webp_frames": 42, "webp_duration_s": 1.75, "final_qa_round": 2, "gif_path": "04_transparent_gif/wanaka_gg.gif", "png_sequence_dir": "05_png_sequences/wanaka_gg", "original_mp4": "06_original_mp4_720p/wanaka_gg.mp4", "category": "core", "category_label": "日常核心"}, {"order": 8, "id": "wanaka_rematch", "name_zh": "再来一局", "name_en": "Rematch", "keywords": ["再来一局", "开黑", "续局", "上号", "rematch", "again"], "inline_emoji": "01_inline_emoji_128px/wanaka_rematch.png", "inline_kb": 20.9, "inline_status": "READY", "poster": "03_posters_240px/wanaka_rematch_poster.png", "poster_kb": 46.6, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_rematch.webp", "webp_kb": 493.8, "animated_status": "READY", "webp_fps": 24, "webp_frames": 36, "webp_duration_s": 1.5, "final_qa_round": 3, "gif_path": "04_transparent_gif/wanaka_rematch.gif", "png_sequence_dir": "05_png_sequences/wanaka_rematch", "original_mp4": "06_original_mp4_720p/wanaka_rematch.mp4", "category": "core", "category_label": "日常核心"}, {"order": 9, "id": "wanaka_hi", "name_zh": "打招呼", "name_en": "Hi", "keywords": ["打招呼", "你好", "嗨", "欢迎", "hi", "hello"], "inline_emoji": "01_inline_emoji_128px/wanaka_hi.png", "inline_kb": 18.4, "inline_status": "READY", "poster": null, "poster_kb": null, "poster_status": "N/A", "animated_webp": null, "webp_kb": null, "animated_status": "N/A", "category": "inline_only", "category_label": "行内静态"}, {"order": 10, "id": "wanaka_run", "name_zh": "冲刺", "name_en": "Rush", "keywords": ["冲", "上号", "马上来", "溜了", "run", "rush"], "inline_emoji": "01_inline_emoji_128px/wanaka_run.png", "inline_kb": 15.8, "inline_status": "READY", "poster": null, "poster_kb": null, "poster_status": "N/A", "animated_webp": null, "webp_kb": null, "animated_status": "N/A", "category": "inline_only", "category_label": "行内静态"}, {"order": 11, "id": "wanaka_hey", "name_zh": "登场", "name_en": "Hey", "keywords": ["嗨", "来了", "在吗", "登场", "hey", "here"], "inline_emoji": "01_inline_emoji_128px/wanaka_hey.png", "inline_kb": 20.0, "inline_status": "READY", "poster": null, "poster_kb": null, "poster_status": "N/A", "animated_webp": null, "webp_kb": null, "animated_status": "N/A", "category": "inline_only", "category_label": "行内静态"}, {"order": 12, "id": "wanaka_stare", "name_zh": "淡定盯", "name_en": "Stare", "keywords": ["淡定", "盯", "暗中观察", "冷漠", "stare", "ok"], "inline_emoji": "01_inline_emoji_128px/wanaka_stare.png", "inline_kb": 20.1, "inline_status": "READY", "poster": null, "poster_kb": null, "poster_status": "N/A", "animated_webp": null, "webp_kb": null, "animated_status": "N/A", "category": "inline_only", "category_label": "行内静态"}, {"order": 13, "id": "wanaka_gaming", "name_zh": "搓手柄", "name_en": "Lock In", "keywords": ["搓手柄", "打游戏", "上头", "认真", "玩游戏", "gaming", "lockin", "controller"], "inline_emoji": "01_inline_emoji_128px/wanaka_gaming.png", "inline_kb": 19.5, "inline_status": "READY", "poster": "03_posters_240px/wanaka_gaming_poster.png", "poster_kb": 40.9, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_gaming.webp", "webp_kb": 478.2, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": "G-R3", "gif_path": "04_transparent_gif/wanaka_gaming.gif", "png_sequence_dir": "05_png_sequences/wanaka_gaming", "original_mp4": "06_original_mp4_720p/wanaka_gaming.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 14, "id": "wanaka_rage", "name_zh": "红温炸毛", "name_en": "Gamer Rage", "keywords": ["红温", "破防", "生气", "炸毛", "急了", "rage", "tilt", "angry"], "inline_emoji": "01_inline_emoji_128px/wanaka_rage.png", "inline_kb": 17.8, "inline_status": "READY", "poster": "03_posters_240px/wanaka_rage_poster.png", "poster_kb": 32.5, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_rage.webp", "webp_kb": 490.2, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": "G-R2", "gif_path": "04_transparent_gif/wanaka_rage.gif", "png_sequence_dir": "05_png_sequences/wanaka_rage", "original_mp4": "06_original_mp4_720p/wanaka_rage.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 15, "id": "wanaka_carry", "name_zh": "带飞MVP", "name_en": "MVP Carry", "keywords": ["带飞", "MVP", "皇冠", "大佬", "稳赢", "carry", "mvp", "king"], "inline_emoji": "01_inline_emoji_128px/wanaka_carry.png", "inline_kb": 17.0, "inline_status": "READY", "poster": "03_posters_240px/wanaka_carry_poster.png", "poster_kb": 41.9, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_carry.webp", "webp_kb": 491.8, "animated_status": "READY", "webp_fps": 24, "webp_frames": 40, "webp_duration_s": 1.67, "final_qa_round": "G-R2", "gif_path": "04_transparent_gif/wanaka_carry.gif", "png_sequence_dir": "05_png_sequences/wanaka_carry", "original_mp4": "06_original_mp4_720p/wanaka_carry.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 16, "id": "wanaka_question", "name_zh": "黑人问号", "name_en": "Huh?", "keywords": ["问号", "迷惑", "啊这", "啥情况", "队友呢", "huh", "wtf", "question"], "inline_emoji": "01_inline_emoji_128px/wanaka_question.png", "inline_kb": 17.7, "inline_status": "READY", "poster": "03_posters_240px/wanaka_question_poster.png", "poster_kb": 44.2, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_question.webp", "webp_kb": 493.2, "animated_status": "READY", "webp_fps": 24, "webp_frames": 40, "webp_duration_s": 1.67, "final_qa_round": "G-R1", "gif_path": "04_transparent_gif/wanaka_question.gif", "png_sequence_dir": "05_png_sequences/wanaka_question", "original_mp4": "06_original_mp4_720p/wanaka_question.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 17, "id": "wanaka_afk", "name_zh": "挂机摸鱼", "name_en": "AFK", "keywords": ["挂机", "摸鱼", "打瞌睡", "犯困", "睡着", "afk", "sleepy", "idle"], "inline_emoji": "01_inline_emoji_128px/wanaka_afk.png", "inline_kb": 19.3, "inline_status": "READY", "poster": "03_posters_240px/wanaka_afk_poster.png", "poster_kb": 38.5, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_afk.webp", "webp_kb": 492.3, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": "G-R1", "gif_path": "04_transparent_gif/wanaka_afk.gif", "png_sequence_dir": "05_png_sequences/wanaka_afk", "original_mp4": "06_original_mp4_720p/wanaka_afk.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 18, "id": "wanaka_pls", "name_zh": "求带飞", "name_en": "Pls Carry", "keywords": ["求带", "救命", "拜托", "大佬带带", "求求", "pls", "please", "beg"], "inline_emoji": "01_inline_emoji_128px/wanaka_pls.png", "inline_kb": 17.3, "inline_status": "READY", "poster": "03_posters_240px/wanaka_pls_poster.png", "poster_kb": 43.5, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_pls.webp", "webp_kb": 492.1, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": "G-R2", "gif_path": "04_transparent_gif/wanaka_pls.gif", "png_sequence_dir": "05_png_sequences/wanaka_pls", "original_mp4": "06_original_mp4_720p/wanaka_pls.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 19, "id": "wanaka_ko", "name_zh": "寄了晕倒", "name_en": "K.O.", "keywords": ["寄了", "晕了", "倒地", "没了", "菜", "晕厥", "ko", "rip", "dizzy"], "inline_emoji": "01_inline_emoji_128px/wanaka_ko.png", "inline_kb": 21.7, "inline_status": "READY", "poster": "03_posters_240px/wanaka_ko_poster.png", "poster_kb": 41.5, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_ko.webp", "webp_kb": 498.1, "animated_status": "READY", "webp_fps": 24, "webp_frames": 40, "webp_duration_s": 1.67, "final_qa_round": "G2-R1", "gif_path": "04_transparent_gif/wanaka_ko.gif", "png_sequence_dir": "05_png_sequences/wanaka_ko", "original_mp4": "06_original_mp4_720p/wanaka_ko.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 20, "id": "wanaka_sweat", "name_zh": "慌得冒冷汗", "name_en": "Sweating", "keywords": ["冷汗", "慌", "紧张", "残血", "差点寄", "流汗", "sweat", "nervous", "panic"], "inline_emoji": "01_inline_emoji_128px/wanaka_sweat.png", "inline_kb": 20.7, "inline_status": "READY", "poster": "03_posters_240px/wanaka_sweat_poster.png", "poster_kb": 47.4, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_sweat.webp", "webp_kb": 497.0, "animated_status": "READY", "webp_fps": 24, "webp_frames": 40, "webp_duration_s": 1.67, "final_qa_round": "G2-R1", "gif_path": "04_transparent_gif/wanaka_sweat.gif", "png_sequence_dir": "05_png_sequences/wanaka_sweat", "original_mp4": "06_original_mp4_720p/wanaka_sweat.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 21, "id": "wanaka_sneaky", "name_zh": "老六阴笑", "name_en": "Scheming", "keywords": ["老六", "阴笑", "坏笑", "偷家", "搞事", "蹲草", "sneaky", "evil", "troll"], "inline_emoji": "01_inline_emoji_128px/wanaka_sneaky.png", "inline_kb": 21.0, "inline_status": "READY", "poster": "03_posters_240px/wanaka_sneaky_poster.png", "poster_kb": 40.7, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_sneaky.webp", "webp_kb": 499.6, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": "G2-R1", "gif_path": "04_transparent_gif/wanaka_sneaky.gif", "png_sequence_dir": "05_png_sequences/wanaka_sneaky", "original_mp4": "06_original_mp4_720p/wanaka_sneaky.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 22, "id": "wanaka_hype", "name_zh": "燃起来了", "name_en": "Hype Fire", "keywords": ["燃", "起飞", "欧皇", "太帅了", "冲", "上头", "hype", "fire", "letsgo"], "inline_emoji": "01_inline_emoji_128px/wanaka_hype.png", "inline_kb": 22.4, "inline_status": "READY", "poster": "03_posters_240px/wanaka_hype_poster.png", "poster_kb": 42.0, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_hype.webp", "webp_kb": 493.7, "animated_status": "READY", "webp_fps": 24, "webp_frames": 40, "webp_duration_s": 1.67, "final_qa_round": "G2-R2", "gif_path": "04_transparent_gif/wanaka_hype.gif", "png_sequence_dir": "05_png_sequences/wanaka_hype", "original_mp4": "06_original_mp4_720p/wanaka_hype.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 23, "id": "wanaka_popcorn", "name_zh": "吃瓜看戏", "name_en": "Popcorn", "keywords": ["吃瓜", "看戏", "围观", "观战", "坐等翻车", "爆米花", "popcorn", "drama", "watch"], "inline_emoji": "01_inline_emoji_128px/wanaka_popcorn.png", "inline_kb": 19.3, "inline_status": "READY", "poster": "03_posters_240px/wanaka_popcorn_poster.png", "poster_kb": 44.5, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_popcorn.webp", "webp_kb": 494.4, "animated_status": "READY", "webp_fps": 24, "webp_frames": 40, "webp_duration_s": 1.67, "final_qa_round": "G2-R1", "gif_path": "04_transparent_gif/wanaka_popcorn.gif", "png_sequence_dir": "05_png_sequences/wanaka_popcorn", "original_mp4": "06_original_mp4_720p/wanaka_popcorn.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 24, "id": "wanaka_love", "name_zh": "比心太爱了", "name_en": "Love It", "keywords": ["爱了", "比心", "喜欢", "太好玩了", "谢谢大佬", "love", "heart", "cute"], "inline_emoji": "01_inline_emoji_128px/wanaka_love.png", "inline_kb": 24.8, "inline_status": "READY", "poster": "03_posters_240px/wanaka_love_poster.png", "poster_kb": 51.7, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_love.webp", "webp_kb": 492.2, "animated_status": "READY", "webp_fps": 24, "webp_frames": 40, "webp_duration_s": 1.67, "final_qa_round": "G3-R1", "gif_path": "04_transparent_gif/wanaka_love.gif", "png_sequence_dir": "05_png_sequences/wanaka_love", "original_mp4": "06_original_mp4_720p/wanaka_love.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 25, "id": "wanaka_cool", "name_zh": "压墨镜装酷", "name_en": "Cool Flex", "keywords": ["装酷", "墨镜", "基操", "稳", "帅", "反杀", "cool", "swag", "pro"], "inline_emoji": "01_inline_emoji_128px/wanaka_cool.png", "inline_kb": 16.1, "inline_status": "READY", "poster": "03_posters_240px/wanaka_cool_poster.png", "poster_kb": 43.2, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_cool.webp", "webp_kb": 499.7, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": "G3-R3", "gif_path": "04_transparent_gif/wanaka_cool.gif", "png_sequence_dir": "05_png_sequences/wanaka_cool", "original_mp4": "06_original_mp4_720p/wanaka_cool.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 26, "id": "wanaka_rich", "name_zh": "爆金币欧皇", "name_en": "Jackpot", "keywords": ["爆金币", "发财", "暴富", "出金", "氪金", "欧皇", "rich", "jackpot", "coins"], "inline_emoji": "01_inline_emoji_128px/wanaka_rich.png", "inline_kb": 22.3, "inline_status": "READY", "poster": "03_posters_240px/wanaka_rich_poster.png", "poster_kb": 44.0, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_rich.webp", "webp_kb": 499.9, "animated_status": "READY", "webp_fps": 24, "webp_frames": 36, "webp_duration_s": 1.5, "final_qa_round": "G3-R1", "gif_path": "04_transparent_gif/wanaka_rich.gif", "png_sequence_dir": "05_png_sequences/wanaka_rich", "original_mp4": "06_original_mp4_720p/wanaka_rich.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 27, "id": "wanaka_salute", "name_zh": "含泪致敬", "name_en": "Salute", "keywords": ["致敬", "瑞思拜", "敬礼", "辛苦了", "硬汉", "salute", "respect", "o7"], "inline_emoji": "01_inline_emoji_128px/wanaka_salute.png", "inline_kb": 19.3, "inline_status": "READY", "poster": "03_posters_240px/wanaka_salute_poster.png", "poster_kb": 41.7, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_salute.webp", "webp_kb": 499.5, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": "G3-R1", "gif_path": "04_transparent_gif/wanaka_salute.gif", "png_sequence_dir": "05_png_sequences/wanaka_salute", "original_mp4": "06_original_mp4_720p/wanaka_salute.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 28, "id": "wanaka_tableflip", "name_zh": "砸键盘掀桌", "name_en": "Rage Quit", "keywords": ["砸键盘", "掀桌", "不玩了", "退游", "心态崩了", "tableflip", "ragequit", "keyboard"], "inline_emoji": "01_inline_emoji_128px/wanaka_tableflip.png", "inline_kb": 18.7, "inline_status": "READY", "poster": "03_posters_240px/wanaka_tableflip_poster.png", "poster_kb": 48.6, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_tableflip.webp", "webp_kb": 386.7, "animated_status": "READY", "webp_fps": 24, "webp_frames": 38, "webp_duration_s": 1.58, "final_qa_round": "G3-R1", "gif_path": "04_transparent_gif/wanaka_tableflip.gif", "png_sequence_dir": "05_png_sequences/wanaka_tableflip", "original_mp4": "06_original_mp4_720p/wanaka_tableflip.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 29, "id": "wanaka_hide", "name_zh": "躲箱子偷窥", "name_en": "Box Peek", "keywords": ["偷窥", "暗中观察", "躲起来", "蹲草", "在吗", "探头", "hide", "peek", "lurk"], "inline_emoji": "01_inline_emoji_128px/wanaka_hide.png", "inline_kb": 19.6, "inline_status": "READY", "poster": "03_posters_240px/wanaka_hide_poster.png", "poster_kb": 44.5, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_hide.webp", "webp_kb": 412.5, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": "G3-R2", "gif_path": "04_transparent_gif/wanaka_hide.gif", "png_sequence_dir": "05_png_sequences/wanaka_hide", "original_mp4": "06_original_mp4_720p/wanaka_hide.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 30, "id": "wanaka_bonk", "name_zh": "正义铁锤", "name_en": "Bonk", "keywords": ["敲打", "铁锤", "清醒点", "给你一锤", "老实点", "bonk", "hammer", "smash"], "inline_emoji": "01_inline_emoji_128px/wanaka_bonk.png", "inline_kb": 18.9, "inline_status": "READY", "poster": "03_posters_240px/wanaka_bonk_poster.png", "poster_kb": 43.1, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_bonk.webp", "webp_kb": 486.4, "animated_status": "READY", "webp_fps": 24, "webp_frames": 44, "webp_duration_s": 1.83, "final_qa_round": "G3-R1", "gif_path": "04_transparent_gif/wanaka_bonk.gif", "png_sequence_dir": "05_png_sequences/wanaka_bonk", "original_mp4": "06_original_mp4_720p/wanaka_bonk.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 31, "id": "wanaka_cry", "name_zh": "瀑布爆哭", "name_en": "Ugly Cry", "keywords": ["爆哭", "大哭", "呜呜呜", "掉段了", "抽歪了", "泪奔", "cry", "sob", "wail"], "inline_emoji": "01_inline_emoji_128px/wanaka_cry.png", "inline_kb": 17.0, "inline_status": "READY", "poster": "03_posters_240px/wanaka_cry_poster.png", "poster_kb": 46.1, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_cry.webp", "webp_kb": 491.9, "animated_status": "READY", "webp_fps": 24, "webp_frames": 34, "webp_duration_s": 1.42, "final_qa_round": "G3-R1", "gif_path": "04_transparent_gif/wanaka_cry.gif", "png_sequence_dir": "05_png_sequences/wanaka_cry", "original_mp4": "06_original_mp4_720p/wanaka_cry.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 32, "id": "wanaka_idea", "name_zh": "灵光一闪", "name_en": "Big Brain", "keywords": ["灵光一闪", "主意", "天才", "懂了", "战术", "灯泡", "idea", "eureka", "iq"], "inline_emoji": "01_inline_emoji_128px/wanaka_idea.png", "inline_kb": 20.8, "inline_status": "READY", "poster": "03_posters_240px/wanaka_idea_poster.png", "poster_kb": 41.3, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_idea.webp", "webp_kb": 489.7, "animated_status": "READY", "webp_fps": 24, "webp_frames": 40, "webp_duration_s": 1.67, "final_qa_round": "G3-R1", "gif_path": "04_transparent_gif/wanaka_idea.gif", "png_sequence_dir": "05_png_sequences/wanaka_idea", "original_mp4": "06_original_mp4_720p/wanaka_idea.mp4", "category": "gaming", "category_label": "开黑游戏"}, {"order": 33, "id": "wanaka_gacha", "name_zh": "开箱出金", "name_en": "Loot Box", "keywords": ["开箱", "抽卡", "出金", "宝箱", "SSR", "求欧气", "gacha", "loot", "chest"], "inline_emoji": "01_inline_emoji_128px/wanaka_gacha.png", "inline_kb": 20.8, "inline_status": "READY", "poster": "03_posters_240px/wanaka_gacha_poster.png", "poster_kb": 40.5, "poster_status": "READY", "animated_webp": "02_animated_webp_480px/wanaka_gacha.webp", "webp_kb": 488.8, "animated_status": "READY", "webp_fps": 24, "webp_frames": 36, "webp_duration_s": 1.5, "final_qa_round": "G3-R2", "gif_path": "04_transparent_gif/wanaka_gacha.gif", "png_sequence_dir": "05_png_sequences/wanaka_gacha", "original_mp4": "06_original_mp4_720p/wanaka_gacha.mp4", "category": "gaming", "category_label": "开黑游戏"}]};
+const ITEMS = MANIFEST.items;
+const BY_ID = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+
+const state = {
+  ground: 'dark',
+  playAll: false,
+  cat: 'all',
+  view: 'cards',
+  query: '',
+  pendingInline: [],
+  activeItem: null,
+  drawerMode: 'webp',
+};
+
+// Respect prefers-reduced-motion
+const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const gridEl = document.getElementById('stickerGrid');
+const inlineBoardEl = document.getElementById('inlineBoard');
+const inlineDarkEl = document.getElementById('inlineGridDark');
+const inlineLightEl = document.getElementById('inlineGridLight');
+const resultCountEl = document.getElementById('resultCount');
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+const playAllBtn = document.getElementById('playAllBtn');
+const chatBox = document.getElementById('chatBox');
+const chatStream = document.getElementById('chatStream');
+const quickTray = document.getElementById('quickTray');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const drawerBackdrop = document.getElementById('drawerBackdrop');
+const drawer = document.getElementById('drawer');
+const drawerTitle = document.getElementById('drawerTitle');
+const drawerSub = document.getElementById('drawerSub');
+const drawerBody = document.getElementById('drawerBody');
+const toastEl = document.getElementById('toast');
+
+let toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+}
+
+function copyText(text, label) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('已复制 ' + label)).catch(() => fallbackCopy(text, label));
+  } else {
+    fallbackCopy(text, label);
+  }
+}
+function fallbackCopy(text, label) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  ta.remove();
+  showToast('已复制 ' + label);
+}
+
+function filteredItems() {
+  const q = state.query.trim().toLowerCase();
+  return ITEMS.filter(it => {
+    if (state.cat !== 'all' && it.category !== state.cat) return false;
+    if (!q) return true;
+    const hay = [it.id, it.name_zh, it.name_en, ...(it.keywords || [])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function groundClass() {
+  return state.ground === 'dark' ? 'ground-dark' : state.ground === 'light' ? 'ground-light' : 'ground-check';
+}
+
+function renderGallery() {
+  const list = filteredItems();
+  resultCountEl.textContent = `显示 ${list.length} / ${ITEMS.length}`;
+
+  if (state.view === 'inline24') {
+    gridEl.classList.add('hidden');
+    inlineBoardEl.classList.add('active');
+    renderInlineBoards(list);
+    return;
+  }
+
+  gridEl.classList.remove('hidden');
+  inlineBoardEl.classList.remove('active');
+
+  if (!list.length) {
+    gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">没有找到匹配「${escapeHtml(state.query)}」的表情，换个关键词试试。</div>`;
+    return;
+  }
+
+  const gCls = groundClass();
+  gridEl.innerHTML = list.map(it => {
+    const hasAnim = Boolean(it.animated_webp);
+    const staticSrc = hasAnim ? it.poster : it.inline_emoji;
+    const animSrc = hasAnim ? it.gif_path : it.inline_emoji;
+    const initialSrc = (state.playAll && hasAnim && !prefersReduced) ? animSrc : staticSrc;
+    const kbText = hasAnim ? `${it.webp_kb} KB` : `${it.inline_kb} KB`;
+    const tagHtml = hasAnim
+      ? `<span class="card-tag">${it.category_label}</span>`
+      : `<span class="card-tag static">行内静态</span>`;
+
+    return `
+      <article class="card" data-id="${it.id}" tabindex="0" role="button" aria-label="${it.name_zh} ${it.id}">
+        <div class="card-stage ${gCls}" data-static="${staticSrc}" data-anim="${animSrc}" data-has-anim="${hasAnim}">
+          <span class="card-num num">#${it.order}</span>
+          ${tagHtml}
+          <img class="main-art" src="${initialSrc}" alt="${it.name_zh}" loading="lazy" />
+          <span class="card-inline-chip" title="24pt 行内实效">
+            <img src="${it.inline_emoji}" alt="" loading="lazy" />24pt
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">${it.name_zh}</span>
+            <span class="card-kb num">${kbText}</span>
+          </div>
+          <div class="card-id mono">${it.id}</div>
+          <div class="card-actions">
+            <button class="card-btn" data-action="send" data-id="${it.id}" title="发送到右侧聊天室实测">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              发送测试
+            </button>
+            <button class="card-btn card-btn-icon" data-action="copy" data-id="${it.id}" title="复制稳定 ID">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function renderInlineBoards(list) {
+  const makeCell = it => `
+    <div class="inline-cell" data-inline-id="${it.id}" title="点击插入聊天框，双击打开详情">
+      <img class="pt24" src="${it.inline_emoji}" alt="${it.name_zh}" />
+      <div class="inline-cell-text">
+        <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.name_zh}</div>
+        <div class="inline-cell-sub num">${it.inline_kb} KB · #${it.order}</div>
+      </div>
+    </div>
+  `;
+  const html = list.map(makeCell).join('') || '<div style="padding:16px;opacity:.7;">无匹配项</div>';
+  inlineDarkEl.innerHTML = html;
+  inlineLightEl.innerHTML = html;
+}
+
+// Hover-to-play GIF cleanly without flashing the whole page
+gridEl.addEventListener('pointerover', e => {
+  if (state.playAll || prefersReduced) return;
+  const card = e.target.closest('.card');
+  if (!card) return;
+  const stage = card.querySelector('.card-stage');
+  if (stage && stage.dataset.hasAnim === 'true') {
+    const img = stage.querySelector('img.main-art');
+    if (img && img.getAttribute('src') !== stage.dataset.anim) {
+      img.setAttribute('src', stage.dataset.anim);
+    }
+  }
+});
+gridEl.addEventListener('pointerout', e => {
+  if (state.playAll) return;
+  const card = e.target.closest('.card');
+  if (!card || card.contains(e.relatedTarget)) return;
+  const stage = card.querySelector('.card-stage');
+  if (stage && stage.dataset.hasAnim === 'true') {
+    const img = stage.querySelector('img.main-art');
+    if (img) img.setAttribute('src', stage.dataset.static);
+  }
+});
+
+gridEl.addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (btn) {
+    e.stopPropagation();
+    const it = BY_ID[btn.dataset.id];
+    if (!it) return;
+    if (btn.dataset.action === 'copy') {
+      copyText(it.id, it.id);
+    } else if (btn.dataset.action === 'send') {
+      sendAssetToChat(it);
+    }
+    return;
+  }
+  const card = e.target.closest('.card');
+  if (card && BY_ID[card.dataset.id]) openDrawer(BY_ID[card.dataset.id]);
+});
+
+gridEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    const card = e.target.closest('.card');
+    if (card && BY_ID[card.dataset.id]) {
+      e.preventDefault();
+      openDrawer(BY_ID[card.dataset.id]);
+    }
+  }
+});
+
+[inlineDarkEl, inlineLightEl].forEach(el => {
+  el.addEventListener('click', e => {
+    const cell = e.target.closest('[data-inline-id]');
+    if (!cell) return;
+    const it = BY_ID[cell.dataset.inlineId];
+    if (!it) return;
+    appendInlineToken(it);
+  });
+  el.addEventListener('dblclick', e => {
+    const cell = e.target.closest('[data-inline-id]');
+    if (!cell) return;
+    const it = BY_ID[cell.dataset.inlineId];
+    if (it) openDrawer(it);
+  });
+});
+
+// Top controls: ground theme
+document.querySelectorAll('[data-ground]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.ground = btn.dataset.ground;
+    document.querySelectorAll('[data-ground]').forEach(b => b.classList.toggle('active', b === btn));
+    // Sync chat theme (check keeps dark)
+    chatBox.classList.toggle('theme-dark', state.ground !== 'light');
+    renderGallery();
+    if (state.activeItem) renderDrawerPreview();
+  });
+});
+
+// View toggle
+document.querySelectorAll('[data-view]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.view = btn.dataset.view;
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b === btn));
+    renderGallery();
+  });
+});
+
+// Category pills
+document.querySelectorAll('[data-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.cat = btn.dataset.cat;
+    document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('active', b === btn));
+    renderGallery();
+  });
+});
+
+// Play All toggle
+playAllBtn.addEventListener('click', () => {
+  state.playAll = !state.playAll;
+  playAllBtn.setAttribute('aria-pressed', String(state.playAll));
+  playAllBtn.classList.toggle('btn-amber', state.playAll);
+  playAllBtn.querySelector('span').textContent = state.playAll ? '暂停全部动图' : '全部动起来';
+  renderGallery();
+});
+
+// Search
+searchInput.addEventListener('input', () => {
+  state.query = searchInput.value;
+  searchClear.classList.toggle('visible', state.query.length > 0);
+  renderGallery();
+});
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  state.query = '';
+  searchClear.classList.remove('visible');
+  renderGallery();
+  searchInput.focus();
+});
+
+// ==================== LIVE CHAT SANDBOX ====================
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+function renderTokensToHtml(text) {
+  return escapeHtml(text).replace(/:([a-z0-9_]+):/g, (full, id) => {
+    const it = BY_ID[id];
+    if (!it) return full;
+    return `<img class="inline-24" src="${it.inline_emoji}" alt="${it.name_zh}" title="${it.name_zh} (${it.id})" />`;
+  });
+}
+
+function addTextMessage(who, name, avaId, text) {
+  const ava = BY_ID[avaId] ? BY_ID[avaId].inline_emoji : '01_inline_emoji_128px/wanaka_hi.png';
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.innerHTML = `
+    <div class="msg-ava"><img src="${ava}" alt="" /></div>
+    <div class="msg-content">
+      <div class="msg-name">${escapeHtml(name)}</div>
+      <div class="bubble">${renderTokensToHtml(text)}</div>
+    </div>
+  `;
+  chatStream.appendChild(div);
+  chatStream.scrollTop = chatStream.scrollHeight;
+}
+
+function addStickerMessage(who, name, avaId, item) {
+  const ava = BY_ID[avaId] ? BY_ID[avaId].inline_emoji : '01_inline_emoji_128px/wanaka_gaming.png';
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  const src = item.animated_webp || item.inline_emoji;
+  const cacheBust = src + '?t=' + Date.now();
+  const isAnim = Boolean(item.animated_webp);
+  div.innerHTML = `
+    <div class="msg-ava"><img src="${ava}" alt="" /></div>
+    <div class="msg-content">
+      <div class="msg-name">${escapeHtml(name)} · ${item.name_zh}</div>
+      <div class="sticker-msg" data-replay-src="${src}" title="${isAnim ? '点击重播单次 WebP' : item.name_zh}">
+        <img src="${cacheBust}" alt="${item.name_zh}" />
+        <div class="sticker-replay-hint num">${isAnim ? '真实 WebP (' + item.webp_kb + ' KB) · 点击重播' : '行内静态 PNG (' + item.inline_kb + ' KB)'}</div>
+      </div>
+    </div>
+  `;
+  chatStream.appendChild(div);
+  chatStream.scrollTop = chatStream.scrollHeight;
+}
+
+chatStream.addEventListener('click', e => {
+  const st = e.target.closest('.sticker-msg');
+  if (!st) return;
+  const img = st.querySelector('img');
+  const base = st.dataset.replaySrc;
+  if (img && base) {
+    img.src = base + '?t=' + Date.now();
+  }
+});
+
+function sendAssetToChat(it) {
+  if (it.animated_webp) {
+    addStickerMessage('me', '我（玩家猫）', 'wanaka_gaming', it);
+    showToast(`已发送动态 WebP：${it.name_zh}`);
+  } else {
+    addTextMessage('me', '我（玩家猫）', 'wanaka_gaming', `${it.name_zh} :${it.id}:`);
+    showToast(`已发送 24pt 行内表情：${it.name_zh}`);
+  }
+}
+
+function appendInlineToken(it) {
+  chatInput.value += (chatInput.value && !chatInput.value.endsWith(' ') ? ' ' : '') + `:${it.id}: `;
+  chatInput.focus();
+  showToast(`已插入 :${it.id}: 到输入框`);
+}
+
+function seedChat() {
+  chatStream.innerHTML = '';
+  addTextMessage('other', '开黑队友', 'wanaka_hi', '快上号！就等你一个了 :wanaka_run: :wanaka_pls:');
+  addTextMessage('me', '我（玩家猫）', 'wanaka_gaming', '来了来了，这把直接带飞 :wanaka_carry: :wanaka_cool:');
+  addStickerMessage('me', '我（玩家猫）', 'wanaka_gaming', BY_ID['wanaka_gaming']);
+  addTextMessage('other', '开黑队友', 'wanaka_question', '刚才那波什么操作 :wanaka_question: 笑死我了 :wanaka_laugh:');
+}
+
+function buildQuickTray() {
+  const picks = ['wanaka_laugh','wanaka_gaming','wanaka_rage','wanaka_carry','wanaka_question','wanaka_ko','wanaka_sneaky','wanaka_popcorn','wanaka_love','wanaka_cool','wanaka_bonk','wanaka_cry','wanaka_idea','wanaka_gacha'];
+  quickTray.innerHTML = picks.map(id => {
+    const it = BY_ID[id];
+    return `<button type="button" class="tray-btn" data-tray-id="${id}" title="插入 24pt ${it.name_zh}"><img src="${it.inline_emoji}" alt="${it.name_zh}" /></button>`;
+  }).join('');
+  quickTray.addEventListener('click', e => {
+    const b = e.target.closest('[data-tray-id]');
+    if (b && BY_ID[b.dataset.trayId]) appendInlineToken(BY_ID[b.dataset.trayId]);
+  });
+}
+
+chatForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const txt = chatInput.value.trim();
+  if (!txt) return;
+  addTextMessage('me', '我（玩家猫）', 'wanaka_gaming', txt);
+  chatInput.value = '';
+});
+document.getElementById('clearChatBtn').addEventListener('click', seedChat);
+
+// ==================== INSPECTOR DRAWER ====================
+function openDrawer(it) {
+  state.activeItem = it;
+  state.drawerMode = it.animated_webp ? 'webp' : 'inline';
+  drawerTitle.textContent = `#${it.order} ${it.name_zh} · ${it.name_en}`;
+  drawerSub.textContent = it.id;
+  renderDrawerContent();
+  drawerBackdrop.classList.add('open');
+  drawer.classList.add('open');
+  drawer.setAttribute('aria-hidden', 'false');
+}
+
+function closeDrawer() {
+  drawerBackdrop.classList.remove('open');
+  drawer.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+  state.activeItem = null;
+}
+drawerBackdrop.addEventListener('click', closeDrawer);
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+function renderDrawerContent() {
+  const it = state.activeItem;
+  if (!it) return;
+  const hasAnim = Boolean(it.animated_webp);
+
+  const tabsHtml = hasAnim ? `
+    <div class="seg-group" id="drawerModeTabs">
+      <button class="seg-btn ${state.drawerMode==='webp'?'active':''}" data-dmode="webp">动态 WebP</button>
+      <button class="seg-btn ${state.drawerMode==='gif'?'active':''}" data-dmode="gif">透明 GIF</button>
+      <button class="seg-btn ${state.drawerMode==='poster'?'active':''}" data-dmode="poster">静态封面</button>
+      <button class="seg-btn ${state.drawerMode==='mp4'?'active':''}" data-dmode="mp4">720p 原片</button>
+    </div>
+  ` : `<span style="font-size:12px;font-weight:700;">128×128 透明行内 Emoji</span>`;
+
+  const dlLinks = [
+    `<a class="dl-link" href="${it.inline_emoji}" download="${it.id}.png"><span>行内 PNG 128px</span><span class="num">${it.inline_kb} KB</span></a>`,
+  ];
+  if (hasAnim) {
+    dlLinks.unshift(`<a class="dl-link" href="${it.animated_webp}" download="${it.id}.webp"><span>动态 WebP 480px</span><span class="num">${it.webp_kb} KB</span></a>`);
+    dlLinks.push(`<a class="dl-link" href="${it.poster}" download="${it.id}_poster.png"><span>静态封面 240px</span><span class="num">${it.poster_kb} KB</span></a>`);
+    dlLinks.push(`<a class="dl-link" href="${it.gif_path}" download="${it.id}.gif"><span>透明动图 GIF</span><span>下载</span></a>`);
+    dlLinks.push(`<a class="dl-link" href="${it.original_mp4}" download="${it.id}.mp4"><span>原始 720p MP4</span><span>下载</span></a>`);
+  }
+
+  drawerBody.innerHTML = `
+    <div class="preview-box">
+      <div class="preview-tabs">
+        ${tabsHtml}
+        <button class="btn btn-sm btn-amber" id="drawerSendBtn">发到聊天室</button>
+      </div>
+      <div id="drawerStage" class="preview-stage ${groundClass()}"></div>
+    </div>
+
+    <div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">行内 24pt 聊天气泡双底实测</div>
+      <div class="inline-dual">
+        <div class="inline-dual-card dark">
+          <div style="font-size:13px;">今晚开黑吗 <img src="${it.inline_emoji}" style="width:24px;height:24px;vertical-align:-6px;" alt="" /></div>
+          <img src="${it.inline_emoji}" style="width:44px;height:44px;" alt="" />
+        </div>
+        <div class="inline-dual-card light">
+          <div style="font-size:13px;">今晚开黑吗 <img src="${it.inline_emoji}" style="width:24px;height:24px;vertical-align:-6px;" alt="" /></div>
+          <img src="${it.inline_emoji}" style="width:44px;height:44px;" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Issue #14061 交付指标</div>
+      <div class="specs-grid num">
+        <div class="spec-cell"><div class="spec-label">动态 WebP (≤500 KB)</div><div class="spec-val">${hasAnim ? it.webp_kb + ' KB · PASS' : '纯行内静态'}</div></div>
+        <div class="spec-cell"><div class="spec-label">帧率 / 时长</div><div class="spec-val">${hasAnim ? it.webp_frames + ' 帧 · ' + it.webp_duration_s + 's @ 24fps' : '128×128 PNG'}</div></div>
+        <div class="spec-cell"><div class="spec-label">静态封面 240px (≤80 KB)</div><div class="spec-val">${it.poster ? it.poster_kb + ' KB · PASS' : '—'}</div></div>
+        <div class="spec-cell"><div class="spec-label">行内 Emoji 128px (≤40 KB)</div><div class="spec-val">${it.inline_kb} KB · PASS</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">搜索联想关键词</div>
+      <div class="kw-list">${(it.keywords || []).map(k => `<span class="kw-tag">${escapeHtml(k)}</span>`).join('')}</div>
+    </div>
+
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:700;">单文件直接下载</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" id="copyIdBtn">复制 ID</button>
+          <button class="btn btn-sm" id="copyJsonBtn">复制 JSON</button>
+        </div>
+      </div>
+      <div class="dl-grid">${dlLinks.join('')}</div>
+    </div>
+  `;
+
+  const modeTabs = document.getElementById('drawerModeTabs');
+  if (modeTabs) {
+    modeTabs.addEventListener('click', e => {
+      const b = e.target.closest('[data-dmode]');
+      if (!b) return;
+      state.drawerMode = b.dataset.dmode;
+      modeTabs.querySelectorAll('[data-dmode]').forEach(x => x.classList.toggle('active', x === b));
+      renderDrawerPreview();
+    });
+  }
+  document.getElementById('drawerSendBtn').addEventListener('click', () => sendAssetToChat(it));
+  document.getElementById('copyIdBtn').addEventListener('click', () => copyText(it.id, it.id));
+  document.getElementById('copyJsonBtn').addEventListener('click', () => copyText(JSON.stringify(it, null, 2), 'JSON 配置'));
+
+  renderDrawerPreview();
+}
+
+function renderDrawerPreview() {
+  const it = state.activeItem;
+  const stage = document.getElementById('drawerStage');
+  if (!it || !stage) return;
+  stage.className = 'preview-stage ' + groundClass();
+  const m = state.drawerMode;
+  if (m === 'mp4' && it.original_mp4) {
+    stage.innerHTML = `<video src="${it.original_mp4}" controls autoplay loop muted playsinline></video>`;
+  } else if (m === 'webp' && it.animated_webp) {
+    stage.innerHTML = `
+      <img id="drawerWebpImg" src="${it.animated_webp}?t=${Date.now()}" alt="${it.name_zh}" />
+      <div class="preview-stage-bar">
+        <button class="btn btn-sm" id="replayWebpBtn">重播单次 WebP</button>
+      </div>
+    `;
+    document.getElementById('replayWebpBtn').addEventListener('click', () => {
+      document.getElementById('drawerWebpImg').src = it.animated_webp + '?t=' + Date.now();
+    });
+  } else if (m === 'gif' && it.gif_path) {
+    stage.innerHTML = `<img src="${it.gif_path}" alt="${it.name_zh}" />`;
+  } else if (m === 'poster' && it.poster) {
+    stage.innerHTML = `<img src="${it.poster}" alt="${it.name_zh}" />`;
+  } else {
+    stage.innerHTML = `<img src="${it.inline_emoji}" style="width:128px;height:128px;" alt="${it.name_zh}" />`;
+  }
+}
+
+// Init
+buildQuickTray();
+seedChat();
+renderGallery();
+</script>
+</body>
+</html>

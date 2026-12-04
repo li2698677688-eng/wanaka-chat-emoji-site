@@ -1,14 +1,14 @@
 {
-  "pack_id": "wanaka_player_final_33",
-  "pack_name_zh": "Wanaka 玩家猫聊天表情包（全量交付版 · 33 枚全动态）",
-  "pack_name_en": "Wanaka Player Cat Complete Delivery Pack (33/33 Animated)",
+  "pack_id": "wanaka_player_final_32",
+  "pack_name_zh": "Wanaka 玩家猫聊天表情包（全量交付版 · 32 枚全动态）",
+  "pack_name_en": "Wanaka Player Cat Complete Delivery Pack (32/32 Animated)",
   "issue": "https://github.com/Wanaka-studio/wanaka-platform/issues/14061",
   "totals": {
-    "inline_emoji_png": 33,
-    "animated_webp": 33,
-    "posters_png": 33,
-    "transparent_gif": 33,
-    "png_sequence_folders": 33,
+    "inline_emoji_png": 32,
+    "animated_webp": 32,
+    "posters_png": 32,
+    "transparent_gif": 32,
+    "png_sequence_folders": 32,
     "original_mp4_720p": 29
   },
   "specs": {
@@ -319,35 +319,6 @@
     },
     {
       "order": 11,
-      "id": "wanaka_hey",
-      "name_zh": "登场",
-      "name_en": "Hey",
-      "keywords": [
-        "嗨",
-        "来了",
-        "在吗",
-        "登场",
-        "hey",
-        "here"
-      ],
-      "inline_emoji": "01_inline_emoji_128px/wanaka_hey.png",
-      "inline_kb": 20.0,
-      "inline_status": "READY",
-      "poster": "03_posters_240px/wanaka_hey_poster.png",
-      "poster_kb": 42.0,
-      "poster_status": "READY",
-      "animated_webp": "02_animated_webp_480px/wanaka_hey.webp",
-      "webp_kb": 491.1,
-      "animated_status": "READY",
-      "webp_fps": 24,
-      "webp_frames": 40,
-      "webp_duration_s": 1.67,
-      "final_qa_round": "APP-GIF",
-      "gif_path": "04_transparent_gif/wanaka_hey.gif",
-      "png_sequence_dir": "05_png_sequences/wanaka_hey"
-    },
-    {
-      "order": 12,
       "id": "wanaka_stare",
       "name_zh": "淡定盯",
       "name_en": "Stare",
@@ -376,7 +347,7 @@
       "png_sequence_dir": "05_png_sequences/wanaka_stare"
     },
     {
-      "order": 13,
+      "order": 12,
       "id": "wanaka_gaming",
       "name_zh": "搓手柄",
       "name_en": "Lock In",
@@ -408,7 +379,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_gaming.mp4"
     },
     {
-      "order": 14,
+      "order": 13,
       "id": "wanaka_rage",
       "name_zh": "红温炸毛",
       "name_en": "Gamer Rage",
@@ -440,7 +411,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_rage.mp4"
     },
     {
-      "order": 15,
+      "order": 14,
       "id": "wanaka_carry",
       "name_zh": "带飞MVP",
       "name_en": "MVP Carry",
@@ -472,7 +443,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_carry.mp4"
     },
     {
-      "order": 16,
+      "order": 15,
       "id": "wanaka_question",
       "name_zh": "黑人问号",
       "name_en": "Huh?",
@@ -504,7 +475,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_question.mp4"
     },
     {
-      "order": 17,
+      "order": 16,
       "id": "wanaka_afk",
       "name_zh": "挂机摸鱼",
       "name_en": "AFK",
@@ -536,7 +507,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_afk.mp4"
     },
     {
-      "order": 18,
+      "order": 17,
       "id": "wanaka_pls",
       "name_zh": "求带飞",
       "name_en": "Pls Carry",
@@ -568,7 +539,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_pls.mp4"
     },
     {
-      "order": 19,
+      "order": 18,
       "id": "wanaka_ko",
       "name_zh": "寄了晕倒",
       "name_en": "K.O.",
@@ -601,7 +572,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_ko.mp4"
     },
     {
-      "order": 20,
+      "order": 19,
       "id": "wanaka_sweat",
       "name_zh": "慌得冒冷汗",
       "name_en": "Sweating",
@@ -634,7 +605,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_sweat.mp4"
     },
     {
-      "order": 21,
+      "order": 20,
       "id": "wanaka_sneaky",
       "name_zh": "老六阴笑",
       "name_en": "Scheming",
@@ -667,7 +638,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_sneaky.mp4"
     },
     {
-      "order": 22,
+      "order": 21,
       "id": "wanaka_hype",
       "name_zh": "燃起来了",
       "name_en": "Hype Fire",
@@ -700,7 +671,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_hype.mp4"
     },
     {
-      "order": 23,
+      "order": 22,
       "id": "wanaka_popcorn",
       "name_zh": "吃瓜看戏",
       "name_en": "Popcorn",
@@ -733,7 +704,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_popcorn.mp4"
     },
     {
-      "order": 24,
+      "order": 23,
       "id": "wanaka_love",
       "name_zh": "比心太爱了",
       "name_en": "Love It",
@@ -765,7 +736,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_love.mp4"
     },
     {
-      "order": 25,
+      "order": 24,
       "id": "wanaka_cool",
       "name_zh": "压墨镜装酷",
       "name_en": "Cool Flex",
@@ -798,7 +769,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_cool.mp4"
     },
     {
-      "order": 26,
+      "order": 25,
       "id": "wanaka_rich",
       "name_zh": "爆金币欧皇",
       "name_en": "Jackpot",
@@ -831,7 +802,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_rich.mp4"
     },
     {
-      "order": 27,
+      "order": 26,
       "id": "wanaka_salute",
       "name_zh": "含泪致敬",
       "name_en": "Salute",
@@ -863,7 +834,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_salute.mp4"
     },
     {
-      "order": 28,
+      "order": 27,
       "id": "wanaka_tableflip",
       "name_zh": "砸键盘掀桌",
       "name_en": "Rage Quit",
@@ -895,7 +866,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_tableflip.mp4"
     },
     {
-      "order": 29,
+      "order": 28,
       "id": "wanaka_hide",
       "name_zh": "躲箱子偷窥",
       "name_en": "Box Peek",
@@ -928,7 +899,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_hide.mp4"
     },
     {
-      "order": 30,
+      "order": 29,
       "id": "wanaka_bonk",
       "name_zh": "正义铁锤",
       "name_en": "Bonk",
@@ -960,7 +931,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_bonk.mp4"
     },
     {
-      "order": 31,
+      "order": 30,
       "id": "wanaka_cry",
       "name_zh": "瀑布爆哭",
       "name_en": "Ugly Cry",
@@ -993,7 +964,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_cry.mp4"
     },
     {
-      "order": 32,
+      "order": 31,
       "id": "wanaka_idea",
       "name_zh": "灵光一闪",
       "name_en": "Big Brain",
@@ -1026,7 +997,7 @@
       "original_mp4": "06_original_mp4_720p/wanaka_idea.mp4"
     },
     {
-      "order": 33,
+      "order": 32,
       "id": "wanaka_gacha",
       "name_zh": "开箱出金",
       "name_en": "Loot Box",
